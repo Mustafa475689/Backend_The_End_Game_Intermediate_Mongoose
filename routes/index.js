@@ -73,8 +73,8 @@ router.get('/exprs', async function (req, res) {
   let user = await userModel.find({
     $expr: {
       $and: [
-        {$gte: [{$strLenCP: 'nickname'}], 0},
-        {$lte: [{$strLenCP: 'nickname'}], 12}
+        { $gte: [ { $strLenCP: "$nickname" }, 0 ] },
+        { $lte: [ { $strLenCP: "$nickname" }, 4 ] }
       ]
     }
   });
